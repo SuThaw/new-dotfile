@@ -1,0 +1,375 @@
+{
+  // ═══════════════════════════════════════════════════════════════════════
+  //  VS Code Settings
+  //  Description: Optimized for TypeScript/Go development
+  // ═══════════════════════════════════════════════════════════════════════
+
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                      Editor Settings                     │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "editor.fontFamily": "JetBrainsMono Nerd Font, 'Fira Code', 'SF Mono', Menlo, Monaco, 'Courier New', monospace",
+  "editor.fontSize": 14,
+  "editor.fontLigatures": true,
+  "editor.lineHeight": 1.6,
+  "editor.letterSpacing": 0.5,
+  "editor.fontWeight": "400",
+  
+  // Cursor
+  "editor.cursorStyle": "block",
+  "editor.cursorBlinking": "blink",
+  "editor.cursorSmoothCaretAnimation": "on",
+  
+  // Tabs and indentation
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": true,
+  "editor.useTabStops": true,
+  
+  // Display
+  "editor.rulers": [80, 120],
+  "editor.wordWrap": "off",
+  "editor.lineNumbers": "relative",
+  "editor.renderWhitespace": "trailing",
+  "editor.renderControlCharacters": true,
+  "editor.renderLineHighlight": "all",
+  "editor.colorDecorators": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.guides.indentation": true,
+  "editor.guides.highlightActiveIndentation": true,
+  
+  // Code editing
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.formatOnType": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit",
+    "source.sortImports": "explicit"
+  },
+  
+  // IntelliSense
+  "editor.suggestSelection": "first",
+  "editor.snippetSuggestions": "top",
+  "editor.suggest.insertMode": "replace",
+  "editor.acceptSuggestionOnCommitCharacter": true,
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  },
+  
+  // Scrolling
+  "editor.smoothScrolling": true,
+  "editor.scrollBeyondLastLine": false,
+  "editor.scrollbar.vertical": "visible",
+  "editor.scrollbar.horizontal": "visible",
+  
+  // Minimap
+  "editor.minimap.enabled": false,
+  
+  // Sticky scroll
+  "editor.stickyScroll.enabled": true,
+  "editor.stickyScroll.maxLineCount": 5,
+  
+  // Folding
+  "editor.folding": true,
+  "editor.foldingStrategy": "indentation",
+  "editor.foldingHighlight": true,
+  "editor.showFoldingControls": "mouseover",
+  
+  // Other
+  "editor.linkedEditing": true,
+  "editor.inlineSuggest.enabled": true,
+  "editor.accessibilitySupport": "off",
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                    Workbench Settings                    │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "workbench.startupEditor": "none",
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.enablePreviewFromQuickOpen": false,
+  "workbench.editor.showTabs": "multiple",
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.limit.enabled": true,
+  "workbench.editor.limit.value": 10,
+  "workbench.sideBar.location": "left",
+  "workbench.activityBar.location": "side",
+  "workbench.statusBar.visible": true,
+  "workbench.layoutControl.enabled": false,
+  "workbench.tree.indent": 20,
+  "workbench.tree.renderIndentGuides": "always",
+  
+  // Theme
+  "workbench.colorTheme": "Catppuccin Mocha",
+  "workbench.iconTheme": "catppuccin-mocha",
+  "workbench.productIconTheme": "icons-carbon",
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                     Terminal Settings                    │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.lineHeight": 1.2,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorStyle": "block",
+  "terminal.integrated.smoothScrolling": true,
+  "terminal.integrated.persistentSessionReviveProcess": "never",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.gpuAcceleration": "on",
+  "terminal.integrated.env.osx": {
+    "FIG_NEW_SESSION": "1"
+  },
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                      File Settings                       │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "files.trimTrailingWhitespace": true,
+  "files.trimFinalNewlines": true,
+  "files.insertFinalNewline": true,
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+  "files.autoSave": "onFocusChange",
+  
+  "files.exclude": {
+    "**/.git": true,
+    "**/.DS_Store": true,
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/.turbo": true,
+    "**/.vercel": true,
+    "**/.vscode": false
+  },
+  
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.next/**": true
+  },
+  
+  "files.associations": {
+    "*.css": "css",
+    ".env*": "dotenv",
+    "*.mdx": "markdown",
+    "Brewfile": "ruby"
+  },
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                    Explorer Settings                     │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.compactFolders": false,
+  "explorer.sortOrder": "default",
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb",
+    "*.ts": "${capture}.js, ${capture}.d.ts, ${capture}.js.map",
+    "*.tsx": "${capture}.jsx",
+    "tsconfig.json": "tsconfig.*.json",
+    ".env": ".env.*"
+  },
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                  Search Settings                         │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/coverage": true
+  },
+  "search.useIgnoreFiles": true,
+  "search.followSymlinks": false,
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                  Language Specific                       │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  // TypeScript / JavaScript
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.preferences.includePackageJsonAutoImports": "auto",
+  "javascript.preferences.quoteStyle": "single",
+  "typescript.preferences.quoteStyle": "single",
+  "javascript.format.semicolons": "insert",
+  "typescript.format.semicolons": "insert",
+  "typescript.suggest.autoImports": true,
+  "javascript.suggest.autoImports": true,
+  "typescript.inlayHints.parameterNames.enabled": "all",
+  "typescript.inlayHints.functionLikeReturnTypes.enabled": true,
+  "typescript.inlayHints.variableTypes.enabled": true,
+  
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  
+  // Go
+  "go.useLanguageServer": true,
+  "go.toolsManagement.autoUpdate": true,
+  "go.formatTool": "goimports",
+  "go.lintTool": "golangci-lint",
+  "go.lintOnSave": "workspace",
+  "go.testFlags": ["-v"],
+  "go.testTimeout": "30s",
+  "gopls": {
+    "ui.semanticTokens": true,
+    "ui.completion.usePlaceholders": true
+  },
+  
+  "[go]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "always"
+    },
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false
+  },
+  
+  // Python
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.formatOnType": true
+  },
+  
+  // JSON
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  
+  // Markdown
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    }
+  },
+  
+  // YAML
+  "[yaml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "keep"
+  },
+  
+  // HTML/CSS
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                  Extension Settings                      │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  // Prettier
+  "prettier.semi": true,
+  "prettier.singleQuote": true,
+  "prettier.tabWidth": 2,
+  "prettier.trailingComma": "es5",
+  "prettier.printWidth": 100,
+  "prettier.bracketSpacing": true,
+  "prettier.arrowParens": "always",
+  "prettier.endOfLine": "lf",
+  
+  // ESLint
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "eslint.format.enable": true,
+  "eslint.lintTask.enable": true,
+  
+  // GitLens
+  "gitlens.hovers.currentLine.over": "line",
+  "gitlens.codeLens.enabled": false,
+  "gitlens.currentLine.enabled": false,
+  
+  // Error Lens
+  "errorLens.enabled": true,
+  "errorLens.fontSize": "12",
+  "errorLens.margin": "20px",
+  
+  // Vim (if using VSCodeVim)
+  "vim.useSystemClipboard": true,
+  "vim.hlsearch": true,
+  "vim.incsearch": true,
+  "vim.leader": "<space>",
+  "vim.useCtrlKeys": true,
+  "vim.easymotion": true,
+  "vim.highlightedyank.enable": true,
+  "vim.highlightedyank.duration": 200,
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                       Git Settings                       │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "git.autoStash": true,
+  "git.branchProtection": ["main", "master", "develop"],
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                   Copilot Settings                       │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "github.copilot.enable": {
+    "*": true,
+    "markdown": true,
+    "plaintext": false
+  },
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                    Debug Settings                        │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "debug.console.fontSize": 14,
+  "debug.console.fontFamily": "JetBrainsMono Nerd Font",
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                       Security                           │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "security.workspace.trust.untrustedFiles": "prompt",
+  "telemetry.telemetryLevel": "off",
+  
+  // ╭──────────────────────────────────────────────────────────╮
+  // │                   Window Settings                        │
+  // ╰──────────────────────────────────────────────────────────╯
+  
+  "window.zoomLevel": 0,
+  "window.newWindowDimensions": "maximized",
+  "window.commandCenter": false
+}

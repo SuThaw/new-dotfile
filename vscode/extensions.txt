@@ -1,0 +1,112 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  VS Code Extensions List
+#  Install with: cat extensions.txt | xargs -L 1 code --install-extension
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Theme & Icons
+catppuccin.catppuccin-vsc
+catppuccin.catppuccin-vsc-icons
+antfu.icons-carbon
+
+# Core Development
+ms-vscode.vscode-typescript-next
+dbaeumer.vscode-eslint
+esbenp.prettier-vscode
+streetsidesoftware.code-spell-checker
+usernamehw.errorlens
+christian-kohler.path-intellisense
+naumovs.color-highlight
+
+# Git
+eamodio.gitlens
+mhutchie.git-graph
+donjayamanne.githistory
+
+# TypeScript/JavaScript
+yoavbls.pretty-ts-errors
+meganrogge.template-string-converter
+wix.vscode-import-cost
+bradlc.vscode-tailwindcss
+styled-components.vscode-styled-components
+
+# React/Vue
+dsznajder.es7-react-js-snippets
+Vue.volar
+antfu.vite
+
+# Go
+golang.go
+
+# Python
+ms-python.python
+ms-python.vscode-pylance
+ms-python.debugpy
+
+# Rust
+rust-lang.rust-analyzer
+
+# Docker/Kubernetes
+ms-azuretools.vscode-docker
+ms-kubernetes-tools.vscode-kubernetes-tools
+ms-vscode-remote.remote-containers
+
+# Database
+mtxr.sqltools
+mtxr.sqltools-driver-pg
+mtxr.sqltools-driver-mysql
+mtxr.sqltools-driver-sqlite
+
+# API Development
+rangav.vscode-thunder-client
+humao.rest-client
+
+# Markdown
+yzhang.markdown-all-in-one
+bierner.markdown-mermaid
+DavidAnson.vscode-markdownlint
+
+# YAML/TOML
+redhat.vscode-yaml
+tamasfe.even-better-toml
+
+# Productivity
+alefragnani.Bookmarks
+alefragnani.project-manager
+gruntfuggly.todo-tree
+wayou.vscode-todo-highlight
+pnp.polacode
+WallabyJs.console-ninja
+
+# AI Assistants
+github.copilot
+github.copilot-chat
+
+# Testing
+vitest.explorer
+Orta.vscode-jest
+hbenl.vscode-test-explorer
+
+# File Utils
+sleistner.vscode-fileutils
+russell.any-rule
+mikestead.dotenv
+foxundermoon.shell-format
+
+# Live Share
+ms-vsliveshare.vsliveshare
+
+# Vim (optional - uncomment if you want Vim mode)
+# vscodevim.vim
+
+# Remote Development
+ms-vscode-remote.remote-ssh
+ms-vscode-remote.remote-ssh-edit
+ms-vscode.remote-server
+
+# Formatting
+editorconfig.editorconfig
+tombonnike.vscode-status-bar-format-toggle
+
+# Fun
+johnpapa.vscode-peacock
+aaron-bond.better-comments

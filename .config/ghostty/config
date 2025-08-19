@@ -1,0 +1,171 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  Ghostty Configuration
+#  Description: Fast, native terminal emulator configuration
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ╭──────────────────────────────────────────────────────────╮
+# │                      Appearance                          │
+# ╰──────────────────────────────────────────────────────────╯
+
+# Theme
+theme = catppuccin-mocha
+
+# Font settings
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+font-style = Regular
+font-style-bold = Bold
+font-style-italic = Italic
+font-style-bold-italic = Bold Italic
+
+# Font features
+font-feature = calt
+font-feature = liga
+font-feature = zero
+font-feature = ss01
+
+# Cursor
+cursor-style = block
+cursor-blink = true
+cursor-blink-interval = 700
+
+# Window
+window-decoration = true
+window-padding-x = 10
+window-padding-y = 10
+window-save-state = always
+
+# Background
+background-opacity = 0.95
+background-blur-radius = 20
+
+# ╭──────────────────────────────────────────────────────────╮
+# │                       Behavior                           │
+# ╰──────────────────────────────────────────────────────────╯
+
+# General
+confirm-close-surface = false
+quit-after-last-window-closed = false
+shell-integration = detect
+shell-integration-features = cursor,sudo,title
+
+# Mouse
+mouse-hide-while-typing = true
+focus-follows-mouse = false
+click-repeat-interval = 0.5
+
+# Scrolling
+scrollback-limit = 10000
+
+# Copy on select
+copy-on-select = clipboard
+clipboard-paste-protection = true
+clipboard-trim-trailing-spaces = true
+
+# macOS specific
+macos-option-as-alt = true
+macos-non-native-fullscreen = false
+macos-titlebar-style = tabs
+
+# ╭──────────────────────────────────────────────────────────╮
+# │                     Key Bindings                         │
+# ╰──────────────────────────────────────────────────────────╯
+
+# Pane management
+keybind = cmd+shift+d=split:right
+keybind = cmd+d=split:down
+keybind = cmd+w=close_surface
+
+# Navigate panes (matches tmux/vim)
+keybind = ctrl+h=goto_split:left
+keybind = ctrl+j=goto_split:bottom
+keybind = ctrl+k=goto_split:top
+keybind = ctrl+l=goto_split:right
+
+# Resize panes
+keybind = cmd+left=resize_split:left,10
+keybind = cmd+right=resize_split:right,10
+keybind = cmd+up=resize_split:up,10
+keybind = cmd+down=resize_split:down,10
+
+# Tab management
+keybind = cmd+t=new_tab
+keybind = cmd+shift+t=new_tab:current_working_directory
+keybind = cmd+1=goto_tab:1
+keybind = cmd+2=goto_tab:2
+keybind = cmd+3=goto_tab:3
+keybind = cmd+4=goto_tab:4
+keybind = cmd+5=goto_tab:5
+keybind = cmd+6=goto_tab:6
+keybind = cmd+7=goto_tab:7
+keybind = cmd+8=goto_tab:8
+keybind = cmd+9=goto_tab:9
+keybind = cmd+shift+[=previous_tab
+keybind = cmd+shift+]=next_tab
+
+# Font size
+keybind = cmd+plus=increase_font_size:1
+keybind = cmd+minus=decrease_font_size:1
+keybind = cmd+0=reset_font_size
+
+# Copy/Paste
+keybind = cmd+c=copy_to_clipboard
+keybind = cmd+v=paste_from_clipboard
+
+# Search
+keybind = cmd+f=search_forward
+
+# Clear
+keybind = cmd+k=clear_scrollback
+
+# Fullscreen
+keybind = cmd+enter=toggle_fullscreen
+
+# Reload config
+keybind = cmd+shift+r=reload_config
+
+# ╭──────────────────────────────────────────────────────────╮
+# │                   Custom Commands                        │
+# ╰──────────────────────────────────────────────────────────╯
+
+# Quick terminal toggle (if supported in future versions)
+# keybind = cmd+`=toggle_quick_terminal
+
+# ╭──────────────────────────────────────────────────────────╮
+# │                      Advanced                            │
+# ╰──────────────────────────────────────────────────────────╯
+
+# Performance
+gpu-acceleration = true
+max-fps = 120
+
+# Developer
+gtk-single-instance = true
+
+# ╭──────────────────────────────────────────────────────────╮
+# │                   Catppuccin Mocha Theme                 │
+# ╰──────────────────────────────────────────────────────────╯
+
+# If theme is not found, use these colors
+palette = 0=#45475a
+palette = 1=#f38ba8
+palette = 2=#a6e3a1
+palette = 3=#f9e2af
+palette = 4=#89b4fa
+palette = 5=#f5c2e7
+palette = 6=#94e2d5
+palette = 7=#bac2de
+palette = 8=#585b70
+palette = 9=#f38ba8
+palette = 10=#a6e3a1
+palette = 11=#f9e2af
+palette = 12=#89b4fa
+palette = 13=#f5c2e7
+palette = 14=#94e2d5
+palette = 15=#a6adc8
+
+background = #1e1e2e
+foreground = #cdd6f4
+cursor-color = #f5e0dc
+selection-background = #45475a
+selection-foreground = #cdd6f4

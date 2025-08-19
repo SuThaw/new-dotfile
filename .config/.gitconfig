@@ -1,0 +1,441 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  Enhanced Git Configuration
+#  Features: Delta integration, advanced aliases, better workflows
+# ═══════════════════════════════════════════════════════════════════════════
+
+[user]
+    name = Thaw Lwin Htun
+    email = suthaw524@gmail.com
+    signingkey = YOUR_GPG_KEY_ID  # Optional: for commit signing
+
+[core]
+    editor = nvim
+    pager = delta
+    excludesfile = ~/.gitignore_global
+    attributesfile = ~/.gitattributes_global
+    whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
+    autocrlf = input
+    trustctime = false
+    precomposeunicode = false
+    ignorecase = false
+    filemode = false
+    untrackedCache = true
+    fsmonitor = true
+    compression = 9
+
+[init]
+    defaultBranch = main
+
+[branch]
+    sort = -committerdate
+    autosetupmerge = always
+    autosetuprebase = always
+
+[push]
+    default = current
+    autoSetupRemote = true
+    followTags = true
+
+[pull]
+    rebase = true
+    ff = only
+
+[fetch]
+    prune = true
+    prunetags = true
+    parallel = 3
+
+[merge]
+    conflictstyle = diff3
+    tool = nvimdiff
+    log = true
+    renameLimit = 10000
+
+[mergetool]
+    prompt = false
+    keepBackup = false
+    writeToTemp = true
+
+[mergetool "nvimdiff"]
+    cmd = nvim -d $LOCAL $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'
+
+[diff]
+    tool = nvimdiff
+    algorithm = histogram
+    colorMoved = default
+    colorMovedWS = allow-indentation-change
+    mnemonicprefix = true
+    renames = copies
+    submodule = log
+    wsErrorHighlight = all
+
+[difftool]
+    prompt = false
+
+[difftool "nvimdiff"]
+    cmd = nvim -d $LOCAL $REMOTE
+
+# ═══════════════════════════════════════════════════════════════════════════
+#                              Delta Configuration
+# ═══════════════════════════════════════════════════════════════════════════
+
+[interactive]
+    diffFilter = delta --color-only --features=interactive
+
+[delta]
+    navigate = true
+    light = false
+    side-by-side = true
+    line-numbers = true
+    decorations = true
+    syntax-theme = Catppuccin-mocha
+    plus-style = "syntax #2a4f3a"
+    minus-style = "syntax #4f2a2a"
+    features = decorations line-numbers side-by-side navigate
+
+[delta "interactive"]
+    keep-plus-minus-markers = false
+
+[delta "decorations"]
+    commit-decoration-style = blue ol
+    commit-style = raw
+    file-style = omit
+    hunk-header-decoration-style = blue box
+    hunk-header-file-style = red
+    hunk-header-line-number-style = "#067a00"
+    hunk-header-style = file line-number syntax
+
+# ═══════════════════════════════════════════════════════════════════════════
+#                                   Colors
+# ═══════════════════════════════════════════════════════════════════════════
+
+[color]
+    ui = true
+    diff = auto
+    status = auto
+    branch = auto
+    interactive = auto
+    grep = auto
+    pager = true
+
+[color "branch"]
+    current = yellow reverse
+    local = yellow
+    remote = green
+
+[color "diff"]
+    meta = 11
+    frag = magenta bold
+    commit = yellow bold
+    old = red bold
+    new = green bold
+    whitespace = red reverse
+
+[color "status"]
+    added = green
+    changed = yellow
+    untracked = cyan
+
+# ═══════════════════════════════════════════════════════════════════════════
+#                                  Aliases
+# ═══════════════════════════════════════════════════════════════════════════
+
+[alias]
+    # ═══ Basic shortcuts ═══
+    s = status -sb
+    st = status
+    cl = clone
+    co = checkout
+    cob = checkout -b
+    br = branch
+    ci = commit
+    cm = commit -m
+    ca = commit --amend
+    can = commit --amend --no-edit
+    cane = commit --amend --no-edit
+    cp = cherry-pick
+    df = diff
+    dfs = diff --staged
+    dfc = diff --cached
+    
+    # ═══ Advanced status ═══
+    ss = status -s
+    last = log -1 HEAD --stat
+    filechanges = log --name-only --pretty=format: | sort | uniq -c | sort -rg | head
+    
+    # ═══ Logging and history ═══
+    # Beautiful log formats
+    lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    lg2 = log --graph --pretty=format:'%C(yellow)%h%C(reset) %C(blue)%ad%C(reset) | %s%d [%C(green)%an%C(reset)]' --date=short
+    lga = log --graph --all --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    
+    # Other log formats
+    ll = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat
+    ld = log --pretty=format:"%C(yellow)%h\\ %C(green)%ad%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=short --graph
+    ls = log --pretty=format:"%C(green)%h\\ %C(yellow)[%ad]%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=relative
+    
+    # Search logs
+    find = log --pretty=\"format:%Cgreen%H %Cblue%s\" --name-status --grep
+    
+    # Show commits by author
+    me = log --author=\"Your Name\" --pretty=format:'%h %ad | %s%d' --date=short
+    
+    # ═══ Branching ═══
+    ba = branch -a
+    bd = branch -d
+    bD = branch -D
+    bm = branch -m
+    branches = branch -a --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) %(color:green)(%(committerdate:relative)) [%(authorname)]' --sort=-committerdate
+    
+    # ═══ Remote operations ═══
+    r = remote -v
+    ra = remote add
+    rr = remote remove
+    ru = remote set-url
+    rp = remote prune
+    
+    # Fetch and pull
+    f = fetch
+    fa = fetch --all --prune
+    fu = fetch upstream
+    pl = pull
+    plr = pull --rebase
+    plu = pull upstream
+    
+    # Push variations
+    p = push
+    pf = push --force-with-lease
+    pu = push -u origin HEAD
+    pt = push --tags
+    
+    # ═══ Stashing ═══
+    sta = stash
+    staa = stash apply
+    stac = stash clear
+    stad = stash drop
+    stal = stash list
+    stap = stash pop
+    stas = stash save
+    stash-all = stash save --include-untracked
+    
+    # ═══ Working tree management ═══
+    a = add
+    aa = add --all
+    ap = add --patch
+    ai = add --interactive
+    
+    # Reset commands
+    unstage = reset HEAD --
+    uncommit = reset --soft HEAD~1
+    discard = checkout --
+    nevermind = !git reset --hard HEAD && git clean -df
+    
+    # Clean commands
+    cleanf = clean -fd
+    cleann = clean -fdn
+    
+    # ═══ Advanced workflows ═══
+    # WIP - Work in Progress
+    wip = !git add -A && git commit -m 'WIP: Work in progress [skip ci]'
+    unwip = !git log -n 1 | grep -q -c 'WIP: Work in progress' && git reset HEAD~1
+    
+    # Fixup and autosquash
+    fixup = !sh -c 'git commit --fixup=$1' -
+    squash = !sh -c 'git commit --squash=$1' -
+    ri = rebase --interactive --autosquash
+    
+    # Undo operations
+    undo = reset HEAD~1 --mixed
+    undo-commit = reset --soft HEAD~1
+    undo-hard = reset --hard HEAD~1
+    
+    # ═══ Merging ═══
+    m = merge
+    ma = merge --abort
+    mc = merge --continue
+    ms = merge --skip
+    mt = mergetool
+    
+    # ═══ Rebasing ═══
+    rb = rebase
+    rba = rebase --abort
+    rbc = rebase --continue
+    rbi = rebase --interactive
+    rbs = rebase --skip
+    rbo = rebase --onto
+    
+    # Rebase with main/master
+    rbm = !git rebase $(git main-branch)
+    rbim = !git rebase -i $(git main-branch)
+    
+    # ═══ Cherry-picking ═══
+    cpa = cherry-pick --abort
+    cpc = cherry-pick --continue
+    
+    # ═══ Submodules ═══
+    sub = submodule
+    suba = submodule add
+    subu = submodule update --init --recursive
+    subf = submodule foreach
+    
+    # ═══ Tags ═══
+    t = tag
+    ta = tag -a
+    td = tag -d
+    tl = tag -l
+    tp = push --tags
+    
+    # ═══ Diff tools ═══
+    dt = difftool
+    dts = difftool --staged
+    mt = mergetool
+    
+    # ═══ GitHub/GitLab integration ═══
+    pr = !gh pr create --web
+    prs = !gh pr list
+    prv = !gh pr view --web
+    issue = !gh issue create --web
+    issues = !gh issue list
+    repo = !gh repo view --web
+    
+    # ═══ Utility aliases ═══
+    # Show aliases
+    aliases = !git config --get-regexp alias | sed -e 's/^alias\\.//' -e 's/\\ /\\ =\\ /' | sort
+    
+    # Find the main branch (main or master)
+    main-branch = !git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@'
+    
+    # Checkout main/master
+    main = !git checkout $(git main-branch)
+    
+    # Update from upstream
+    update = !git fetch upstream && git rebase upstream/$(git main-branch)
+    
+    # Show contributors
+    contributors = shortlog --summary --numbered --email
+    
+    # Show recent branches
+    recent = for-each-ref --count=10 --sort=-committerdate refs/heads/ --format='%(refname:short)'
+    
+    # Archive branch
+    archive = !sh -c 'git tag archive/$1 $1 && git branch -D $1' -
+    
+    # Ignore changes to file
+    ignore = update-index --assume-unchanged
+    unignore = update-index --no-assume-unchanged
+    ignored = !git ls-files -v | grep \"^[[:lower:]]\"
+    
+    # Show file history
+    filelog = log -u
+    fl = log -u
+    
+    # Find commits by commit message
+    fm = !git log --oneline --grep
+    
+    # List conflicted files
+    conflicts = diff --name-only --diff-filter=U
+    
+    # Show verbose output for remotes
+    remotes = remote -v
+    
+    # Quick commit with message
+    cm = !git add -A && git commit -m
+    
+    # Save current work
+    save = !git add -A && git commit -m 'SAVEPOINT'
+    
+    # Reset to last savepoint
+    load = reset HEAD~1 --mixed
+
+# ═══════════════════════════════════════════════════════════════════════════
+#                               URL Shortcuts
+# ═══════════════════════════════════════════════════════════════════════════
+
+[url "git@github.com:"]
+    insteadOf = gh:
+    pushInsteadOf = github:
+    pushInsteadOf = git://github.com/
+
+[url "git://github.com/"]
+    insteadOf = github:
+
+[url "git@gitlab.com:"]
+    insteadOf = gl:
+    pushInsteadOf = gitlab:
+    pushInsteadOf = git://gitlab.com/
+
+[url "git://gitlab.com/"]
+    insteadOf = gitlab:
+
+[url "git@bitbucket.org:"]
+    insteadOf = bb:
+    pushInsteadOf = bitbucket:
+    pushInsteadOf = git://bitbucket.org/
+
+# ═══════════════════════════════════════════════════════════════════════════
+#                             Additional Settings
+# ═══════════════════════════════════════════════════════════════════════════
+
+[commit]
+    verbose = true
+    gpgsign = false  # Set to true if you want to sign commits
+    template = ~/.gitmessage
+
+[status]
+    submoduleSummary = true
+    showUntrackedFiles = all
+
+[transfer]
+    fsckobjects = true
+
+[receive]
+    fsckObjects = true
+
+[rebase]
+    autoStash = true
+    autoSquash = true
+    abbreviateCommands = true
+    updateRefs = true
+
+[stash]
+    showPatch = true
+    showStat = true
+
+[log]
+    abbrevCommit = true
+    follow = true
+    decorate = true
+
+[grep]
+    lineNumber = true
+    extendedRegexp = true
+
+[help]
+    autocorrect = 1
+
+[rerere]
+    enabled = true
+    autoupdate = true
+
+[column]
+    ui = auto
+
+[web]
+    browser = open
+
+[credential]
+    helper = osxkeychain  # On macOS
+    # helper = cache --timeout=3600  # On Linux
+
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+
+[include]
+    # Include work-specific config if exists
+    path = ~/.gitconfig.work
+    
+    # Include local overrides if exists
+    path = ~/.gitconfig.local
